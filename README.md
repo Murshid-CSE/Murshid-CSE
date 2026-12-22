@@ -6,7 +6,7 @@
   <img src="./assets/profile/network-divider.svg" alt="Obsidian Neural Terminal network signal divider" width="100%" />
 </p>
 
-## Hi there 👋
+
 
 <!--
 **Murshid-CSE/Murshid-CSE** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
