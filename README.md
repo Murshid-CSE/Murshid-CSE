@@ -1,3 +1,11 @@
+<p align="center">
+  <img src="./assets/profile/hero-motion.gif" alt="Obsidian Neural Terminal - MURSHID-CSE animated binary hacker silhouette and 3D neural network banner" width="100%" />
+</p>
+
+<p align="center">
+  <img src="./assets/profile/network-divider.svg" alt="Obsidian Neural Terminal network signal divider" width="100%" />
+</p>
+
 ## Hi there 👋
 
 <!--
