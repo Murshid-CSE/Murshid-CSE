@@ -1,0 +1,60 @@
+name: Refresh contribution route
+
+on:
+  schedule:
+    - cron: '17 19 * * *' # 00:47 in Chennai
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/contributions.mjs'
+      - 'tools/contributions.test.mjs'
+      - '.github/workflows/route.yml'
+
+concurrency:
+  group: contribution-route
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  draw:
+    if: github.repository == 'Murshid-CSE/Murshid-CSE' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Check the calendar parser and packet timing
+        run: node --test tools/contributions.test.mjs
+      - name: Generate the two views from the public calendar
+        run: node tools/contributions.mjs "$RUNNER_TEMP/route"
+      - name: Publish the pair together on the separate packet-route branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          parent=()
+          if test -n "$(git ls-remote --heads origin refs/heads/packet-route)"; then
+            git fetch --no-tags --depth=1 origin refs/heads/packet-route
+            parent=(-p "$(git rev-parse FETCH_HEAD)")
+          fi
+          tree="$(
+            for name in route-compact.svg route.svg; do
+              oid="$(git hash-object -w "$RUNNER_TEMP/route/$name")"
+              printf '100644 blob %s\t%s\n' "$oid" "$name"
+            done | git mktree
+          )"
+          if (( ${#parent[@]} )); then
+            if [[ "$(git rev-parse 'FETCH_HEAD^{tree}')" == "$tree" ]]; then
+              echo 'Calendar unchanged.'
+              exit 0
+            fi
+          fi
+          revision="$(git commit-tree "$tree" "${parent[@]}" -m 'Refresh contribution route')"
+          git push origin "$revision:refs/heads/packet-route"

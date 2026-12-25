@@ -2,6 +2,21 @@
 
 Run `node tools/draw.mjs` from the repository root with Node.js 20 or later. It rebuilds the SVGs in `assets/network/` without dependencies or network access.
 
+## Contribution route
+
+[The calendar generator](contributions.mjs) reads the [public GitHub calendar](https://github.com/users/Murshid-CSE/contributions) for Murshid-CSE. It keeps every date, count and activity level that GitHub displays. Empty squares stay visible. The packet visits active dates in chronological order, then the destination sends an acknowledgement back along the route. Movement and timing are illustrative.
+
+The wide view keeps GitHub’s weekly columns. On mobile the same weeks wrap into two rows. Both versions include a static view for reduced motion.
+
+Run with Node.js 22 or later from the repository root.
+
+```sh
+node --test tools/contributions.test.mjs
+node tools/contributions.mjs generated
+```
+
+[The workflow](../.github/workflows/route.yml) runs daily at 19:17 UTC, on relevant code changes, or manually. It only publishes changed SVGs to the [packet-route branch](https://github.com/Murshid-CSE/Murshid-CSE/tree/packet-route). Invalid or incomplete data leaves the last successful rendering in place.
+
 ## Globe
 
 The bit mask in `land.mjs` comes from my portfolio’s map build. It samples [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) public-domain land polygons along latitude rings. The renderer projects the visible hemisphere, draws city connections and animates a dash along each active path. The connections illustrate a network centered on Chennai. They do not represent live traffic or physical cables.
