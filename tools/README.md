@@ -8,6 +8,8 @@ Run `node tools/draw.mjs` from the repository root with Node.js 20 or later. It 
 
 The wide view keeps GitHub’s weekly columns. On mobile the same weeks wrap into two rows. Both versions include a static view for reduced motion.
 
+The strip below the route counts contributions and active days over the displayed calendar dates. Public repository count comes from the [signed-out repository list](https://api.github.com/users/Murshid-CSE/repos?type=owner&per_page=100) at refresh time. The top three languages are ranked by the number of original public repositories with that primary language. Ties use alphabetical order. Forks and repositories with no detected language count toward the total only. If the repository lookup fails, the graphic shows only the verified calendar numbers.
+
 Run with Node.js 22 or later from the repository root.
 
 ```sh

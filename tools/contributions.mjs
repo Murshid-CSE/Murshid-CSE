@@ -148,7 +148,63 @@ const definitions=`<defs>
   .rest{display:none}
   @media(prefers-reduced-motion:reduce){.moving{display:none}.rest{display:inline}}
 </style>`
-function board(view){
+// The public repository list is fetched without a token, just like the calendar.
+// Count one primary language per original repository, including archived work.
+export function summarizeRepos(repos){
+  const languages=new Map(), ids=new Set()
+  for(const repo of repos){
+    if(repo.private!==false||repo.owner?.login!==account||!Number.isSafeInteger(repo.id)||
+      ids.has(repo.id)||typeof repo.fork!=='boolean')throw Error('Unexpected public repository data')
+    ids.add(repo.id)
+    if(repo.fork||repo.language===null)continue
+    if(typeof repo.language!=='string'||!repo.language.trim())throw Error('Invalid primary language')
+    languages.set(repo.language,(languages.get(repo.language)||0)+1)
+  }
+  const top=[...languages].sort(([a,n],[b,m])=>m-n||a.localeCompare(b,'en'))
+  return {count:ids.size,top:top.slice(0,3).map(([language])=>language)}
+}
+
+async function publicRepos(){
+  const rows=[]
+  for(let page=1;page<=100;page++){
+    const res=await fetch('https://api.github.com/users/'+account+'/repos?type=owner&sort=full_name&per_page=100&page='+page,{
+      headers:{Accept:'application/vnd.github+json','User-Agent':'Murshid-CSE-profile-calendar'},
+      signal:AbortSignal.timeout(15000)
+    })
+    if(!res.ok)throw Error('Public repositories returned HTTP '+res.status)
+    const data=await res.json()
+    if(!Array.isArray(data))throw Error('Unexpected repository list')
+    rows.push(...data)
+    if(data.length<100&&rows.length)return summarizeRepos(rows)
+    if(!data.length)break
+  }
+  throw Error('Incomplete public repository list')
+}
+
+function statStrip(view,stats,total){
+  const {small,width:w,footer,active}=view
+  const y=footer+(small?107:92)
+  const out=[path('M32 '+y+'H'+(w-32),'#294664',1.5)]
+  const cols=small?[140,376,602]:[155,415,644]
+  const labels=['Public contributions','Active days','Public repos']
+  const values=[total,active.length,stats.count]
+  for(const [i,x] of cols.entries()){
+    out.push(text(x,y+41,numeral(values[i]),34,i===1?mint:white,700,'middle'),
+      text(x,y+71,labels[i],small?21:22,muted,550,'middle'))
+  }
+  for(const x of (small?[268,487]:[299,531,757]))out.push(path('M'+x+' '+(y+17)+'v53','#2b4665',1.5))
+  const top=stats.top.join('  ·  ')||'—'
+  const languages=(top.length>34?top.slice(0,32)+'…':top).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+  if(small){
+    out.push(text(370,y+117,'Top languages  ·  '+languages,22,cyan,550,'middle'))
+  }else{
+    out.push(text(1004,y+39,languages,top.length>28?21:25,cyan,650,'middle'),
+      text(1004,y+71,'Top languages by repository',22,muted,550,'middle'))
+  }
+  return out.join('')
+}
+
+function board(view,stats){
   const {width:w,small,top,step,band,cells,active,footer,height}=view
   const total=cells.reduce((n,d)=>n+d.count,0)
   const parts=[roundRect(.75,.75,w-1.5,height-1.5,'url(#night)',25,'stroke="#24436a" stroke-width="1.5"')]
@@ -158,7 +214,11 @@ function board(view){
   parts.push(text(113,titleY,'Contribution route',small?35:38,white,700))
   const lineY=small?106:80
   parts.push(path('M32 '+lineY+'H'+(w-32),'#2a4265',1.3))
-  if(small){
+  if(stats){
+    const range=dateLabel(cells[0].date)+' – '+dateLabel(cells.at(-1).date)
+    parts.push(small?text(36,87,range,23,muted,550):text(w-38,51,range,24,muted,550,'end'),
+      statStrip(view,stats,total))
+  }else if(small){
     parts.push(text(36,87,describe(total)+'   ·   '+active.length+' active days',23,muted,550))
   }else{
     parts.push(text(w-269,51,describe(total),25,white,600,'end'),
@@ -216,8 +276,9 @@ function readout(view,stop,index,total,rest=false){
     text(small?258:247,top+9,label,small?25:24,white,550)
 }
 
-export function draw(days,small=false){
+export function draw(days,small=false,stats=null){
   const view=layout(days,small)
+  if(stats)view.height+=small?138:90
   const {width:w,height:h,active,footer}=view
   const {stops,path:d,length,duration}=route(view)
   const first=stops[0],last=stops.at(-1)
@@ -225,7 +286,7 @@ export function draw(days,small=false){
   const parts=[`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" fill="none" stroke-linejoin="round" stroke-linecap="round">
 <title>Murshid S · ${summary}</title>
 <desc>Public GitHub calendar from ${days[0].date} to ${days.at(-1).date}. Each active day is one node. A simulated packet follows the green squares in chronological order.</desc>
-`,definitions,board(view)]
+`,definitions,board(view,stats)]
   if(!active.length)return parts.join('')+text(40,footer+52,'No active dates in this window',25)+'</svg>\n'
   if(length>0)parts.push(path(d,'#041327',5,'opacity=".74"'),path(d,'#73dcff',1.65,'opacity=".69"'))
   for(const p of stops){
@@ -308,11 +369,16 @@ async function getCalendar(){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const out=resolve(process.argv[2]||'generated')
   const days=process.argv[3]?parseCalendar(readFileSync(process.argv[3],'utf8')):await getCalendar()
+  let stats=null
+  if(!process.argv[3]){
+    // A rate-limited secondary endpoint must not stop the daily packet route.
+    try{stats=await publicRepos()}catch(error){console.warn('Using calendar-only layout.',error.message)}
+  }
   const active=days.filter(d=>d.count>0)
   const total=days.reduce((s,d)=>s+d.count,0)
   mkdirSync(out,{recursive:true})
   for(const compact of [false,true]){
-    const svg=draw(days,compact)
+    const svg=draw(days,compact,stats)
     if(/NaN|Infinity|<script|onload=/.test(svg))throw Error('Refusing invalid calendar')
     writeFileSync(join(out,compact?'route-compact.svg':'route.svg'),svg)
   }

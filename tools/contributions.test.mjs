@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {parseCalendar, layout, route, draw} from './contributions.mjs'
+import {parseCalendar, layout, route, draw, summarizeRepos} from './contributions.mjs'
 
 const week=Array.from({length:370},(_,i)=>{
   const date=new Date(Date.UTC(2025,11,21+i)).toISOString().slice(0,10)
@@ -13,6 +13,26 @@ function example(days){
     `<tool-tip for="day-${i}">${count||'No'} contribution${count===1?'':'s'} on a day.</tool-tip>`)
   return rows.reverse().join('\n')
 }
+
+test('Stats use public data and one primary language per original repo',()=>{
+  const repos=['Python','C++','Python',null,'HTML','TypeScript'].map((language,id)=>({
+    id,language,private:false,owner:{login:'Murshid-CSE'},fork:id===4
+  }))
+  const stats=summarizeRepos(repos)
+  assert.deepEqual(stats,{count:6,top:['Python','C++','TypeScript']})
+  for(const invalid of [{private:true},{owner:{login:'someone-else'}},{id:1}]){
+    assert.throws(()=>summarizeRepos([...repos,{...repos[0],id:9,...invalid}]))
+  }
+  for(const small of [false,true]){
+    const svg=draw(week,small,stats)
+    for(const label of ['Public contributions','Active days','Public repos','Python  ·  C++  ·  TypeScript']){
+      assert.equal(svg.split(label).length,2)
+    }
+    assert.equal(svg.match(/data-arrival=/g).length,week.filter(d=>d.count).length)
+    assert.doesNotMatch(draw(week,small,{count:7,top:['<script>&']}),/<script>/)
+    assert.doesNotMatch(draw(week,small),/Public repos/)
+  }
+})
 
 test('Sort weekday rows chronologically and preserve exact contribution levels',()=>{
   const raw=example(week)
