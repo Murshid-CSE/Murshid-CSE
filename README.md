@@ -7,11 +7,17 @@
   <a href="https://murshid-cse.github.io/Murshid-Portfolio/#contact"><img alt="Contact" src="assets/network/contact.svg" width="134" /></a>
 </p>
 
-**If the request reached the server, why did the client time out?**
+<a href="https://github.com/Murshid-CSE/Murshid-CSE/blob/main/tools/README.md#contribution-route"><picture><source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/Murshid-CSE/Murshid-CSE/packet-route/route-compact.svg" /><img src="https://raw.githubusercontent.com/Murshid-CSE/Murshid-CSE/packet-route/route.svg" width="100%" alt="My GitHub contribution calendar. A packet hops through every active day from oldest to newest, then an acknowledgement travels back." /></picture></a>
 
-I’m Murshid, a Computer Science and Engineering student at **Chennai Institute of Technology** (2024–2028). I build network labs in Python and C++ to answer questions like this. I trace packets in both directions, break a link, then test whether the system recovers.
+## <img src="assets/network/about.svg" width="26" align="absmiddle" alt="" /> About Me
 
-I’m open to internships in **networking, network security, and backend engineering**.
+I’m Murshid, a Computer Science and Engineering student at **Chennai Institute of Technology** (2024–2028). What draws me to **computer networking** is how much you can learn by following a single packet. If a request reaches the server but the client times out, where did the reply go?
+
+I built [**RouteProof**](https://github.com/Murshid-CSE/RouteProof) to investigate questions like that. I traced a timeout to a missing return route that only mattered when a cable failed. In [**RelayFlow**](https://github.com/Murshid-CSE/RelayFlow), I built a way to resume file transfers after a crash. With [**VerifyFlow**](https://github.com/Murshid-CSE/agentic-ai), I explored how software can flag suspicious changes to payment details.
+
+I’ve solved [**550+ LeetCode problems**](https://leetcode.com/u/SMurshid/) in **Python and C++**. Consistent practice has sharpened my computational thinking. I break problems into smaller steps, weigh time and memory costs, and look for an edge case that could prove me wrong. I bring that discipline to my network labs by predicting what will happen, changing one thing, and checking the packet trace.
+
+**Open to internships** in networking, network security, and backend engineering. [Get in touch](https://murshid-cse.github.io/Murshid-Portfolio/#contact)
 
 ## <img src="assets/network/labs.svg" width="26" align="absmiddle" alt="" /> Network labs
 
@@ -63,6 +69,5 @@ python -m routeproof.gate examples/campus.json examples/backup-route-removed.jso
 - **[1st place, Ecoverse ’26](https://murshid-cse.github.io/Murshid-Portfolio/ecoverse-award.jpg)** · My team won the Cybersecurity & Blockchain track at VIT Chennai.
 - **[Full Stack Web Development Intern](https://murshid-cse.github.io/Murshid-Portfolio/#experience)** · At Postulate Info Tech, I built a tailoring management app with Google sign-in and scoped customer and order queries to the signed-in account.
 - **[Cisco Networking Academy](https://www.linkedin.com/in/murshid-s-b68b5b329/details/certifications/)** · I completed Introduction to Networks and Introduction to Cybersecurity.
-- **[LeetCode](https://leetcode.com/u/SMurshid/)** · I’ve solved 573+ problems while practicing data structures and algorithms in C++ and Python.
 
 [**Explore the interactive portfolio**](https://murshid-cse.github.io/Murshid-Portfolio/) · [Connect on LinkedIn](https://www.linkedin.com/in/murshid-s-b68b5b329/) · [How I drew the networks](tools/draw.mjs)
