@@ -1,35 +1,68 @@
-# Murshid S
+<a href="https://murshid-cse.github.io/Murshid-Portfolio/"><img src="assets/network/horizon.svg" width="100%" alt="Murshid S · Computer Networks &amp; Security · Chennai, India · Open to internships" /></a>
 
-**Computer Science student · Computer networks and network security**
+<p align="center">
+  <a href="https://murshid-cse.github.io/Murshid-Portfolio/"><img alt="Portfolio" src="assets/network/portfolio.svg" width="134" /></a>&nbsp;
+  <a href="https://www.linkedin.com/in/murshid-s-b68b5b329/"><img alt="LinkedIn" src="assets/network/linkedin.svg" width="134" /></a>&nbsp;
+  <a href="https://leetcode.com/u/SMurshid/"><img alt="LeetCode" src="assets/network/leetcode.svg" width="134" /></a>&nbsp;
+  <a href="https://murshid-cse.github.io/Murshid-Portfolio/#contact"><img alt="Contact" src="assets/network/contact.svg" width="134" /></a>
+</p>
 
-[LinkedIn](https://www.linkedin.com/in/murshid-s-b68b5b329/) · Open to internships in networking, security, and backend engineering
+**If the request reached the server, why did the client time out?**
 
-<img src="assets/profile/connected-horizon.png" alt="Network routes connecting cities across the Indian Ocean" width="100%" />
+I’m Murshid, a Computer Science and Engineering student at **Chennai Institute of Technology** (2024–2028). I build network labs in Python and C++ to answer questions like this. I trace packets in both directions, break a link, then test whether the system recovers.
 
-A request can reach a server even when the reply has no route home. That’s the kind of failure I like to investigate. I build network labs to trace where traffic stops and test how systems recover.
+I’m open to internships in **networking, network security, and backend engineering**.
 
-## Networking projects
+## <img src="assets/network/labs.svg" width="26" align="absmiddle" alt="" /> Network labs
 
-### [RouteProof](https://github.com/Murshid-CSE/RouteProof) · Network change validation
+<a href="https://murshid-cse.github.io/Murshid-Portfolio/#work/routeproof"><picture><source media="(max-width: 640px)" srcset="assets/network/routeproof-compact.svg" /><img src="assets/network/routeproof.svg" width="100%" alt="RouteProof simulation. Cutting the primary link drops passing checks from seven to three. Restoring the backup return route brings all seven back." /></picture></a>
 
-My campus network model passed **7 of 7** checks after I removed a backup route. When I simulated a primary link failure, only **3 of 7** passed. Tracing the replies exposed the missing route back to the labs. Restoring it brought all seven checks back.
+I removed a backup route in **RouteProof**, my campus network simulator. All seven checks passed until I cut the primary link. Both labs lost DNS and exam portal access. Requests reached the servers, but replies stopped at Core R2. I restored the return route and **all seven checks passed again** with the primary link still down.
 
-[Try the campus lab](https://routeproof.murshidbinsiraj.workers.dev/) · [Reproduce the failure](https://github.com/Murshid-CSE/RouteProof/blob/main/docs/CHANGE_GATE.md) · [Read the Python comparison logic](https://github.com/Murshid-CSE/RouteProof/blob/main/routeproof/resilience.py)
+[**Try the campus lab**](https://routeproof.murshidbinsiraj.workers.dev/) · [Source code](https://github.com/Murshid-CSE/RouteProof) · [Reproduce the failure](https://github.com/Murshid-CSE/RouteProof/blob/main/docs/CHANGE_GATE.md)
 
-### [RelayFlow](https://github.com/Murshid-CSE/RelayFlow) · Resumable file transfer
+<details>
+<summary>Inspect the missing route and run the comparison</summary>
 
-What happens if the receiver saves a chunk and crashes before acknowledging it? My C++ client and server use TCP, mutual TLS, and SQLite checkpoints. In **8 restart trials** on Linux loopback, the client skipped the saved 64 KiB each time and sent only the missing bytes. Every recovered file matched the original SHA-256 digest.
+In the Meridian Campus example, Core R2 needs a route to the labs at `10.42.10.0/24` via `10.42.91.1` on the standby link. The proposed change removes that route.
 
-[Try a restart](https://relayflow-murshid.onrender.com/) · [Read the benchmark](https://github.com/Murshid-CSE/RelayFlow/blob/main/benchmarks/PIPELINING.md) · [Inspect the raw trials](https://github.com/Murshid-CSE/RelayFlow/blob/main/benchmarks/pipelining-results/trials.csv)
+From the [RouteProof repository](https://github.com/Murshid-CSE/RouteProof#readme), run the same fault scenarios against both configurations.
 
-## Backend and AI projects
+```sh
+python -m routeproof.gate examples/campus.json examples/backup-route-removed.json \
+  --max-faults 2 --output gate-report.json --summary
+```
+
+| Campus scenario | Original | Proposed |
+| --- | --- | --- |
+| Both links available | 7/7 | 7/7 |
+| Primary link down | 7/7 | 3/7 |
+
+[Explore the topology](https://github.com/Murshid-CSE/RouteProof/blob/main/examples/campus.json) · [Read the comparison logic](https://github.com/Murshid-CSE/RouteProof/blob/main/routeproof/resilience.py)
+
+</details>
+
+<a href="https://murshid-cse.github.io/Murshid-Portfolio/#work/relayflow"><picture><source media="(max-width: 640px)" srcset="assets/network/relayflow-compact.svg" /><img src="assets/network/relayflow.svg" width="100%" alt="RelayFlow simulation. The receiver stops before acknowledging a saved chunk, restarts and resumes the encrypted transfer from its checkpoint." /></picture></a>
+
+**RelayFlow** handles a different lost reply. The receiver saves a chunk, then crashes before it can acknowledge it. I built a C++ client and server that use mutual TLS and SQLite checkpoints. In **eight Linux loopback trials**, the client skipped the saved 64 KiB on every restart. All eight recovered files matched the original SHA-256 digest.
+
+[**Simulate a restart**](https://murshid-cse.github.io/Murshid-Portfolio/#work/relayflow) · [Live demo](https://relayflow-murshid.onrender.com/) · [Source code](https://github.com/Murshid-CSE/RelayFlow) · [Benchmark](https://github.com/Murshid-CSE/RelayFlow/blob/main/benchmarks/PIPELINING.md) · [Raw trials](https://github.com/Murshid-CSE/RelayFlow/blob/main/benchmarks/pipelining-results/trials.csv)
+
+## <img src="assets/network/systems.svg" width="26" align="absmiddle" alt="" /> Backend and AI projects
 
 | Project | What I tested |
 | --- | --- |
-| [**VerifyFlow**](https://github.com/Murshid-CSE/agentic-ai) · [Demo](https://agentic-ai-two-zeta.vercel.app/) | A FastAPI service checks changes to supplier payment details. In [52 synthetic cases](https://github.com/Murshid-CSE/agentic-ai/blob/main/verifyflow/data/evaluation/benchmark_report.json), all 22 critical cases went to review or hold. |
-| [**GovChain**](https://github.com/Murshid-CSE/govchain-backend) · [Demo](https://govchain-self.vercel.app/) | A civic reporting API built with Node.js and PostgreSQL. The [integration test](https://github.com/Murshid-CSE/govchain-backend/blob/main/tests/database_integration.test.js#L508-L526) checks that 50 concurrent reports get unique IDs and that a failed audit write rolls back the report. |
-| [**DataForge**](https://github.com/Murshid-CSE/dataforge) · [Demo](https://murshid-cse.github.io/dataforge/) | A TypeScript lab for associative memory. I compared Hebbian and delta updates across [10 reproducible seeds](https://github.com/Murshid-CSE/dataforge/blob/main/docs/retrieval-experiment.csv) to see how overlapping inputs affect recall. |
+| [**VerifyFlow**](https://github.com/Murshid-CSE/agentic-ai)<br>[Demo](https://agentic-ai-two-zeta.vercel.app/) | I tested changes to vendor payment details. Across [52 synthetic invoices](https://github.com/Murshid-CSE/agentic-ai/blob/main/verifyflow/data/evaluation/benchmark_report.json), all 22 critical cases went to review or hold. |
+| [**GovChain**](https://github.com/Murshid-CSE/govchain-backend)<br>[Demo](https://govchain-self.vercel.app/) | My [PostgreSQL integration test](https://github.com/Murshid-CSE/govchain-backend/blob/main/tests/database_integration.test.js#L508-L537) produced 50 unique IDs and 50 audit events for 50 simultaneous submissions. |
+| [**DataForge**](https://github.com/Murshid-CSE/dataforge)<br>[Demo](https://murshid-cse.github.io/dataforge/) | I tested how overlapping inputs affect recall with Hebbian and delta learning across [10 reproducible seeds](https://github.com/Murshid-CSE/dataforge/blob/main/docs/retrieval-experiment.csv). |
 
-## Beyond the projects
+<picture><source media="(max-width: 640px)" srcset="assets/network/toolkit-compact.svg" /><img src="assets/network/toolkit.svg" width="100%" alt="Tools I use. Networking with TCP/IP, DNS, VLANs and routing. Security with TLS 1.3, OpenSSL and ACLs. Systems with Linux, C++, Python and Docker. Applications with FastAPI, Node.js and PostgreSQL." /></picture>
 
-My team won **1st place in the Cybersecurity & Blockchain track** at Ecoverse ’26, VIT Chennai. I also practice data structures and algorithms on LeetCode in C++ and Python.
+## <img src="assets/network/award.svg" width="26" align="absmiddle" alt="" /> Highlights
+
+- **[1st place, Ecoverse ’26](https://murshid-cse.github.io/Murshid-Portfolio/ecoverse-award.jpg)** · My team won the Cybersecurity & Blockchain track at VIT Chennai.
+- **[Full Stack Web Development Intern](https://murshid-cse.github.io/Murshid-Portfolio/#experience)** · At Postulate Info Tech, I built a tailoring management app with Google sign-in and scoped customer and order queries to the signed-in account.
+- **[Cisco Networking Academy](https://www.linkedin.com/in/murshid-s-b68b5b329/details/certifications/)** · I completed Introduction to Networks and Introduction to Cybersecurity.
+- **[LeetCode](https://leetcode.com/u/SMurshid/)** · I’ve solved 573+ problems while practicing data structures and algorithms in C++ and Python.
+
+[**Explore the interactive portfolio**](https://murshid-cse.github.io/Murshid-Portfolio/) · [Connect on LinkedIn](https://www.linkedin.com/in/murshid-s-b68b5b329/) · [How I drew the networks](tools/draw.mjs)

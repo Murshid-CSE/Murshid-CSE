@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img">
+<title>award</title>
+<defs><radialGradient id="light" ><stop offset="0" stop-color="#95ffff" stop-opacity="0.933"/><stop offset="0.25" stop-color="#13c9ff" stop-opacity="0.529"/><stop offset="0.5" stop-color="#0583ff" stop-opacity="0.216"/><stop offset="0.75" stop-color="#155cff" stop-opacity="0.067"/><stop offset="1" stop-color="#0358ff" stop-opacity="0.000"/></radialGradient><radialGradient id="aura" ><stop offset="0" stop-color="#d9c3ff" stop-opacity="0.867"/><stop offset="0.25" stop-color="#8a64ff" stop-opacity="0.533"/><stop offset="0.5" stop-color="#663aff" stop-opacity="0.267"/><stop offset="0.75" stop-color="#643dff" stop-opacity="0.090"/><stop offset="1" stop-color="#452fff" stop-opacity="0.000"/></radialGradient><linearGradient id="accent" ><stop offset="0" stop-color="#779eff" stop-opacity="1"/><stop offset="0.5" stop-color="#6dcfff" stop-opacity="1"/><stop offset="1" stop-color="#6fffea" stop-opacity="1"/></linearGradient><linearGradient id="panel" x2="1" y2="0.5"><stop offset="0" stop-color="#08162d" stop-opacity="1"/><stop offset="0.5" stop-color="#071229" stop-opacity="1"/><stop offset="1" stop-color="#0b1c38" stop-opacity="1"/></linearGradient><pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#5da9ff" opacity=".23"/></pattern></defs>
+<style>
+  @keyframes send {from {stroke-dashoffset:1010} to {stroke-dashoffset:-100}}
+  @keyframes echo {0% {transform:scale(.6);opacity:.95} 95%,100% {transform:scale(2.3);opacity:0}}
+  .echo{transform-origin:center;transform-box:fill-box;animation:echo 2.8s ease-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.packet{opacity:0}}</style>
+<rect x="0" y="0" width="44" height="44" rx="12" fill="#0b1934" /><g transform="translate(6,5)"><path d="M9 5H23V12Q23 21 16 21Q9 21 9 12ZM9 8H4Q4 15 10 15M23 8H28Q28 15 22 15M16 21V27M10 28H22" stroke="#ffba66" stroke-width="2.25" opacity="1" fill="none" /></g>
+</svg>
