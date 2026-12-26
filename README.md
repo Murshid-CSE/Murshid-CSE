@@ -52,7 +52,9 @@ python -m routeproof.gate examples/campus.json examples/backup-route-removed.jso
 
 **RelayFlow** handles a different lost reply. The receiver saves a chunk, then crashes before it can acknowledge it. I built a C++ client and server that use mutual TLS and SQLite checkpoints. In **eight Linux loopback trials**, the client skipped the saved 64 KiB on every restart. All eight recovered files matched the original SHA-256 digest.
 
-[**Instant restart simulation**](https://murshid-cse.github.io/Murshid-Portfolio/#work/relayflow) · [Live demo](https://relayflow-murshid.onrender.com/) (may take ~15 seconds to wake) · [Source code](https://github.com/Murshid-CSE/RelayFlow) · [Benchmark](https://github.com/Murshid-CSE/RelayFlow/blob/main/benchmarks/PIPELINING.md) · [Raw trials](https://github.com/Murshid-CSE/RelayFlow/blob/main/benchmarks/pipelining-results/trials.csv)
+[**Open the transfer lab**](https://relayflow-lab.onrender.com/) · [Restart simulation](https://murshid-cse.github.io/Murshid-Portfolio/#work/relayflow) · [Source code](https://github.com/Murshid-CSE/RelayFlow) · [Benchmark](https://github.com/Murshid-CSE/RelayFlow/blob/main/benchmarks/PIPELINING.md) · [Raw trials](https://github.com/Murshid-CSE/RelayFlow/blob/main/benchmarks/pipelining-results/trials.csv)
+
+Explore 12 recorded transfers immediately. After inactivity, the live C++ engine can take a minute or longer to start.
 
 ## <img src="assets/network/systems.svg" width="26" align="absmiddle" alt="" /> Backend and AI projects
 
